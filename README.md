@@ -7,8 +7,7 @@ is current.
 
 [uv](https://docs.astral.sh/uv/) 0.5.17 or newer must be installed and available
 on `PATH`. Use `uv-scrollguard` as a GitHub Action or prek/pre-commit hook to
-catch missing, stale, and invalid script locks in CI. CI installs the newest uv
-release whose checksum is bundled with the pinned `setup-uv` action.
+catch missing, stale, and invalid script locks in CI.
 
 The project delegates lock validation to `uv lock --script ... --check` and may
 be archived if uv provides an equivalent repository-wide check natively.
@@ -35,19 +34,18 @@ requiring new ones:
 Install uv before running the Action. The Action may be referenced by a release
 tag or a commit SHA. The examples use full-length commit SHAs because
 [GitHub recommends them when an immutable reference is desired](https://docs.github.com/en/actions/reference/security/secure-use#pin-actions-to-a-full-length-commit-sha).
-After release, replace `<commit-sha>` with the SHA tagged `v0.1.0`.
 
 ```yaml
 - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
 - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
-- uses: shaanmajid/uv-scrollguard@<commit-sha> # v0.1.0
+- uses: shaanmajid/uv-scrollguard@c37f5544984891e78c6590400857ea45f2321d54 # v0.1.0
 ```
 
 Use existing-only mode when a repository wants to validate committed locks
 without requiring every PEP 723 script to adopt one:
 
 ```yaml
-- uses: shaanmajid/uv-scrollguard@<commit-sha> # v0.1.0
+- uses: shaanmajid/uv-scrollguard@c37f5544984891e78c6590400857ea45f2321d54 # v0.1.0
   with:
     existing-only: "true"
 ```
@@ -55,7 +53,7 @@ without requiring every PEP 723 script to adopt one:
 The optional `paths` input accepts newline-delimited files and directories:
 
 ```yaml
-- uses: shaanmajid/uv-scrollguard@<commit-sha> # v0.1.0
+- uses: shaanmajid/uv-scrollguard@c37f5544984891e78c6590400857ea45f2321d54 # v0.1.0
   with:
     paths: |
       scripts
@@ -70,7 +68,7 @@ SHA for reproducibility:
 ```yaml
 repos:
   - repo: https://github.com/shaanmajid/uv-scrollguard
-    rev: <commit-sha> # v0.1.0
+    rev: c37f5544984891e78c6590400857ea45f2321d54 # v0.1.0
     hooks:
       - id: uv-scrollguard
 ```
