@@ -84,7 +84,7 @@ jobs:
           uv init --script .tmp/pass.py
           uv lock --script .tmp/pass.py
       - name: Check passing fixture with local Action
-        uses: ./
+        uses: $/
         with:
           paths: .tmp/pass.py
       - name: Create failing Action fixture
@@ -92,7 +92,7 @@ jobs:
       - name: Check failing fixture with local Action
         id: missing-lock
         continue-on-error: true
-        uses: ./
+        uses: $/
         with:
           paths: .tmp/fail.py
       - name: Assert missing lock failed
@@ -105,7 +105,7 @@ jobs:
             exit 1
           fi
       - name: Allow missing lock in existing-only mode
-        uses: ./
+        uses: $/
         with:
           existing-only: "true"
           paths: .tmp/fail.py
