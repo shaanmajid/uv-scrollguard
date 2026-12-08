@@ -22,7 +22,7 @@ jobs:
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           enable-cache: false
-          version: "0.11.28"
+          version: "latest-known"
       - name: Verify release
         env:
           RELEASE_TAG: ${{ github.ref_name }}

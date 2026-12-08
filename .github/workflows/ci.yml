@@ -21,7 +21,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.28"
+          version: "latest-known"
       - name: Check lockfile
         run: uv lock --check
       - name: Run lint
@@ -41,7 +41,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.28"
+          version: "latest-known"
       - name: Run type checks
         run: uv run --locked ty check
 
@@ -61,7 +61,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.28"
+          version: "latest-known"
       - name: Run tests
         run: uv run --python 3.10 --locked pytest
 
@@ -77,7 +77,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.28"
+          version: "latest-known"
       - name: Create passing Action fixture
         run: |
           mkdir -p .tmp
@@ -122,11 +122,11 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          version: "0.11.28"
+          version: "latest-known"
       - name: Run prek hooks
         uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
-          prek-version: "0.4.8"
+          prek-version: "latest-known"
       - name: Validate hook manifest
         run: uv run --locked prek validate-manifest .pre-commit-hooks.yaml
       - name: Test published hook

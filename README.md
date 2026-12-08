@@ -7,7 +7,8 @@ is current.
 
 [uv](https://docs.astral.sh/uv/) 0.5.17 or newer must be installed and available
 on `PATH`. Use `uv-scrollguard` as a GitHub Action or prek/pre-commit hook to
-catch missing, stale, and invalid script locks in CI. CI is pinned to uv 0.11.28.
+catch missing, stale, and invalid script locks in CI. CI installs the newest uv
+release whose checksum is bundled with the pinned `setup-uv` action.
 
 The project delegates lock validation to `uv lock --script ... --check` and may
 be archived if uv provides an equivalent repository-wide check natively.
